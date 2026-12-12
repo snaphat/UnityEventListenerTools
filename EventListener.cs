@@ -212,7 +212,15 @@ namespace EventListenerTools
         // Event Listeners for Unity PlayableDirector
         public void OnPlayed(PlayableDirector director) { CheckMatch(ListenerMethod.OnPlayed, director.transform); }
         public void OnPaused(PlayableDirector director) { CheckMatch(ListenerMethod.OnPaused, director.transform); }
-        public void OnStopped(PlayableDirector director) { CheckMatch(ListenerMethod.OnStopped, director.transform); }
+
+        /// <summary>Dispatch a Timeline stop while the scene can still run its callbacks.</summary>
+        /// <param name="director">The director that stopped playback.</param>
+        public void OnStopped(PlayableDirector director)
+        {
+            // During scene teardown the runner or callback targets may already be destroyed.
+            if (!director.gameObject.activeInHierarchy && !director.gameObject.scene.isLoaded) return;
+            CheckMatch(ListenerMethod.OnStopped, director.transform);
+        }
 
         // Invokes callbacks directly
         public void InvokeCallbacks(Object obj)
