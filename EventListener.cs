@@ -120,7 +120,7 @@ namespace EventListenerTools
         {
             if (this.listener == listener)
                 if (tagMatch == "" || (actor != null && tagMatch == actor.tag))
-                    InvokeCallbacks(actor.gameObject);
+                    InvokeCallbacks(actor != null ? actor.gameObject : null);
         }
 
         // Add Event listener for PlayableDirector Events
